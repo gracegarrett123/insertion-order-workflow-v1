@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Io Automation Workflow",
+  "schemaVersion": 1,
+  "description": "End-to-end map of the Insertion Order automation workflow at Crain Advertising Solutions: every system, every owner, every automation from Closed Won in Salesforce through brand task tracker handoff. Includes gap analysis (workflow / data / taxonomy / AI / integration / adoption) and a PM framing section for the conversation with Sean. Built from live Smartsheet sheet structure, SharePoint docs, Fathom meeting summaries, and Outlook emails.",
+  "mcpTools": [
+    "mcp__09e4c9dd-00d9-44a0-94d7-573300fdabc9__search",
+    "mcp__09e4c9dd-00d9-44a0-94d7-573300fdabc9__get_columns",
+    "mcp__2b170787-35df-4bf8-93bc-d7dd78d8cdd7__search_meetings",
+    "mcp__2b170787-35df-4bf8-93bc-d7dd78d8cdd7__get_meeting_summary",
+    "mcp__ef008433-2493-4215-904a-8cc1b58844ec__sharepoint_search",
+    "mcp__ef008433-2493-4215-904a-8cc1b58844ec__read_resource",
+    "mcp__ef008433-2493-4215-904a-8cc1b58844ec__outlook_email_search"
+  ],
+  "mcpServerNames": [
+    "Smartsheet",
+    "Smartsheet",
+    "Fathom",
+    "Fathom",
+    "Microsoft 365",
+    "Microsoft 365",
+    "Microsoft 365"
+  ]
+}
+</script>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IO Automation — End-to-End Workflow Map</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js" integrity="sha384-yQ4mmBBT+vhTAwjFH0toJXNYJ6O4usWnt6EPIdWwrRvx2V/n5lXuDZQwQFeSFydF" crossorigin="anonymous"></script>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #fafaf7;
+  color: #1f2330;
+  margin: 0;
+  padding: 0 16px 64px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+header.hero {
+  padding: 32px 0 20px;
+  border-bottom: 1px solid #e6e3da;
+  margin-bottom: 24px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a7f5e;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  color: #555c6e;
+  font-size: 15px;
+  max-width: 720px;
+  margin: 0 0 16px;
+}
+.metrics {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.metric {
+  background: #fff;
+  border: 1px solid #e6e3da;
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-width: 140px;
+}
+.metric .num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2330;
+  display: block;
+  line-height: 1.1;
+}
+.metric .lbl {
+  font-size: 11px;
+  color: #6b6f7d;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+  display: block;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #e6e3da;
+  margin: 24px 0 20px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 9px 14px;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b6f7d;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  margin-bottom: -1px;
+}
+.tab.active {
+  background: #fff;
+  color: #1f2330;
+  border-color: #e6e3da;
+  font-weight: 600;
+}
+.panel { display: none; }
+.panel.active { display: block; }
+section.block {
+  background: #fff;
+  border: 1px solid #e6e3da;
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 17px;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+h3 {
+  font-size: 13px;
+  margin: 14px 0 6px;
+  font-weight: 700;
+  color: #2a2f3e;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.section-sub {
+  color: #6b6f7d;
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.mermaid-wrap {
+  background: #fff;
+  border: 1px solid #e6e3da;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+.stage {
+  background: #fff;
+  border: 1px solid #e6e3da;
+  border-radius: 10px;
+  padding: 16px 18px;
+  position: relative;
+}
+.stage .step-num {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f1ede0;
+  color: #8a7f5e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+}
+.stage h3 {
+  margin-top: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+  color: #1f2330;
+}
+.stage .system {
+  font-size: 11px;
+  color: #8a7f5e;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  margin: 4px 0;
+  align-items: flex-start;
+}
+.row .lbl {
+  flex: 0 0 78px;
+  color: #6b6f7d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+  padding-top: 1px;
+}
+.row .val { flex: 1; color: #2a2f3e; }
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin: 2px 4px 2px 0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.tag-system { background: #eef3fb; color: #2a5db0; }
+.tag-ai { background: #f3edfb; color: #6b3fbd; }
+.tag-human { background: #eef7ee; color: #2c7a3c; }
+.tag-warn { background: #fdf2e2; color: #a36b1c; }
+.tag-risk { background: #fbeded; color: #b03a3a; }
+.tag-grace { background: #fff4d6; color: #8a6a14; border: 1px solid #f0dba1; }
+ul.compact, ol.compact {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+ul.compact li, ol.compact li {
+  margin: 3px 0;
+  font-size: 13px;
+}
+.risk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.risk-table th {
+  text-align: left;
+  background: #f6f3ea;
+  padding: 8px 10px;
+  font-weight: 600;
+  border-bottom: 1px solid #e6e3da;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b6f7d;
+}
+.risk-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid #f1efe6;
+  vertical-align: top;
+}
+.risk-table tr:last-child td { border-bottom: none; }
+.risk-table .cat { font-weight: 600; white-space: nowrap; width: 1%; }
+.pm-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 14px 18px;
+  margin-top: 10px;
+}
+.pm-grid .pm-label {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b6f7d;
+  padding-top: 2px;
+}
+.pm-grid .pm-val { font-size: 13.5px; }
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #6b6f7d;
+  margin: 6px 0 14px;
+}
+.callout {
+  background: #fff8e6;
+  border-left: 3px solid #f0c244;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: #5a4a14;
+}
+.callout strong { color: #3a3008; }
+footer.foot {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #e6e3da;
+  font-size: 11px;
+  color: #8a8f9d;
+}
+@media (max-width: 640px) {
+  h1 { font-size: 22px; }
+  .pm-grid { grid-template-columns: 1fr; gap: 4px 0; }
+  .pm-grid .pm-label { padding-top: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Product Workflow Map · Advertising Solutions</div>
+  <h1>Insertion Order Automation — End-to-End</h1>
+  <p class="subtitle">From signed IO in Naviga to a production-ready row in a brand task tracker. Maps every system, every owner, every automation — plus where the workflow is brittle and what's worth solving next.</p>
+  <div class="metrics">
+    <div class="metric"><span class="num">$3.2M</span><span class="lbl">Custom revenue activated (last 60 days)</span></div>
+    <div class="metric"><span class="num">184</span><span class="lbl">Projects auto-routed</span></div>
+    <div class="metric"><span class="num">37 + 29</span><span class="lbl">Automations (Intake + AA Tracker)</span></div>
+    <div class="metric"><span class="num">8</span><span class="lbl">Zapier steps · 6 QAers</span></div>
+    <div class="metric"><span class="num">Days → Min</span><span class="lbl">Activation time reduction</span></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="flow">End-to-End Flow</button>
+  <button class="tab" data-tab="stages">Stage-by-Stage Detail</button>
+  <button class="tab" data-tab="gaps">Gaps &amp; Risks</button>
+  <button class="tab" data-tab="pm">PM Framing</button>
+</div>
+
+<!-- ============== FLOW PANEL ============== -->
+<div class="panel active" id="panel-flow">
+
+  <section class="block">
+    <h2>The full pipeline at a glance</h2>
+    <p class="section-sub">Every IO travels this path. Blue = system / deterministic. Purple = AI interpretation. Green = human decision.</p>
+    <div class="legend">
+      <span><span class="tag tag-system">SYSTEM</span> Deterministic logic / database write</span>
+      <span><span class="tag tag-ai">AI</span> ChatGPT / model interpretation</span>
+      <span><span class="tag tag-human">HUMAN</span> QA / approval decision</span>
+      <span><span class="tag tag-grace">GRACE-DEPENDENT</span> Hosted on personal account</span>
+    </div>
+  </section>
+
+  <div class="mermaid-wrap">
+<pre class="mermaid">
+flowchart TD
+  classDef system fill:#eef3fb,stroke:#2a5db0,color:#1f2330,stroke-width:1px;
+  classDef ai fill:#f3edfb,stroke:#6b3fbd,color:#1f2330,stroke-width:1px;
+  classDef human fill:#eef7ee,stroke:#2c7a3c,color:#1f2330,stroke-width:1px;
+  classDef risk fill:#fff8e6,stroke:#a36b1c,color:#1f2330,stroke-width:1px,stroke-dasharray:4 3;
+  classDef terminal fill:#fbeded,stroke:#b03a3a,color:#1f2330,stroke-width:1px;
+
+  SF[Sales: Mark Opp 'Closed Won'<br/>Salesforce]:::human
+  NV[Billing creates internal IO<br/>Naviga]:::human
+  EM[Billing emails IO PDF to<br/>brand distribution list]:::system
+  GM[Gmail filter:<br/>sender = billing AND<br/>subject contains 'New IO' AND<br/>body contains 'signed and approved'<br/>NOT 'Revised' / 'Shift']:::risk
+  GD[Google Drive folder:<br/>'Insertion Order Intake V2']:::risk
+
+  Z1[Zap Step 1: Drive trigger]:::system
+  Z2[Zap Step 2: GPT-4o classify<br/>io_type / brand / product_group]:::ai
+  Z3[Zap Step 3: JS routing<br/>brand → owner map]:::system
+  Z4[Zap Step 4: GPT-4o extract<br/>line items, advertiser, dates]:::ai
+  Z5[Zap Step 5: JS normalize<br/>enforce locked values<br/>guarantee line items]:::system
+  Z6[Zap Step 6: Loop line items<br/>one row per item]:::system
+  Z7[Zap Step 7: Add row to<br/>IO Intake - Adv Solutions sheet]:::system
+  Z8[Zap Step 8: Attach IO PDF]:::system
+
+  INTAKE[Smartsheet: IO Intake - Adv Solutions<br/>28 cols · ~1,989 rows<br/>37 automations]:::system
+
+  AUTO_A[Group A: Normalize IO QAer contact]:::system
+  AUTO_B[Group B: Auto-mark non-custom as<br/>'IO QA Unnecessary']:::system
+  AUTO_C[Group C: Slack ping per-brand QAer<br/>#io-qa-modern-healthcare etc.]:::system
+
+  QA{{IO QA Status<br/>set by brand QAer}}:::human
+
+  REJ[IO Rejected →<br/>Notify Sales Owner]:::terminal
+  UN[IO QA Unnecessary →<br/>strikethrough, no action]:::system
+  APP[IO Approved for Kickoff]:::human
+
+  CHK[Auto-check<br/>'QA Approval?']:::system
+  COPY[Group E: Copy row to<br/>brand-matched Task Tracker]:::system
+  DOWN[Group F: Notify Events / Multimedia /<br/>specific sales reps / Alexa digest]:::system
+
+  TRACKER[Brand Task Tracker<br/>e.g. Ad Age: 29 automations<br/>design / email / multimedia / webinar]:::system
+  PROD[Production teams pull from<br/>their tracker → execution]:::human
+
+  SF --> NV --> EM --> GM --> GD
+  GD --> Z1 --> Z2 --> Z3 --> Z4 --> Z5 --> Z6 --> Z7 --> Z8 --> INTAKE
+  INTAKE --> AUTO_A --> AUTO_B --> AUTO_C --> QA
+  QA -->|Rejected| REJ
+  QA -->|Non-custom| UN
+  QA -->|Approved| APP
+  APP --> CHK --> COPY --> TRACKER --> PROD
+  APP --> DOWN
+</pre>
+  </div>
+
+  <section class="block">
+    <h3>The five layers</h3>
+    <ol class="compact">
+      <li><strong>Origination</strong> — Salesforce opp closes → Billing creates IO in Naviga → IO PDF sent to brand distro list.</li>
+      <li><strong>Extraction (AI + code)</strong> — Gmail/Drive → Zapier → ChatGPT classifies → JS routes → ChatGPT extracts → JS normalizes.</li>
+      <li><strong>Intake &amp; QA</strong> — Row lands in IO Intake sheet → 37 automations fire (assign QAer, auto-skip non-custom, Slack notify) → human QAer approves / rejects.</li>
+      <li><strong>Handoff</strong> — On approval, row is copied to the brand-specific Task Tracker; downstream Slack alerts fire to Events, Multimedia, specific reps.</li>
+      <li><strong>Execution</strong> — Production teams work from their tracker. Each tracker has its own automations (Ad Age = 29 covering design, email, multimedia, webinar workflows).</li>
+    </ol>
+  </section>
+
+</div>
+
+<!-- ============== STAGES PANEL ============== -->
+<div class="panel" id="panel-stages">
+
+  <section class="block">
+    <h2>Stage-by-stage detail</h2>
+    <p class="section-sub">For each stage: the system, the owner, what goes in, what comes out, and what can break.</p>
+  </section>
+
+  <div class="stage-grid">
+
+    <div class="stage">
+      <span class="step-num">01</span>
+      <div class="system">Salesforce · Naviga</div>
+      <h3>IO origination</h3>
+      <div class="row"><span class="lbl">Owner</span><span class="val">Sales rep → Billing (Yahnica, Angela, billing@)</span></div>
+      <div class="row"><span class="lbl">Input</span><span class="val">Signed agreement, Closed Won opp</span></div>
+      <div class="row"><span class="lbl">Output</span><span class="val">Internal IO PDF emailed to brand distro list</span></div>
+      <div class="row"><span class="lbl">Type</span><span class="val"><span class="tag tag-human">HUMAN</span><span class="tag tag-system">SYSTEM</span></span></div>
+      <div class="row"><span class="lbl">Risk</span><span class="val">Sales puts random "TBD-style" dates in Salesforce → Naviga inherits them → false deadlines downstream.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">02</span>
+      <div class="system">Gmail filter · Google Drive</div>
+      <h3>Email trigger &amp; file capture</h3>
+      <div class="row"><span class="lbl">Owner</span><span class="val"><span class="tag tag-grace">GRACE</span> personal Gmail + Drive</span></div>
+      <div class="row"><span class="lbl">Rule</span><span class="val">Sender = billing addresses · Subject contains "New IO" · NOT "Revised"/"Shift" · Body contains "signed and approved by the client in naviga"</span></div>
+      <div class="row"><span class="lbl">Output</span><span class="val">PDF dropped into "Insertion Order Intake V2" Drive folder</span></div>
+      <div class="row"><span class="lbl">Risk</span><span class="val"><span class="tag tag-risk">SINGLE POINT OF FAILURE</span> Lives on Grace's personal account. Manual workaround = drop PDF into Drive folder by hand.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">03</span>
+      <div class="system">Zapier · GPT-4o</div>
+      <h3>Classification (Step 2)</h3>
+      <div class="row"><span class="lbl">Owner</span><span class="val"><span class="tag tag-grace">GRACE</span> personal Zapier + OpenAI</span></div>
+      <div class="row"><span class="lbl">Input</span><span class="val">Raw IO text</span></div>
+      <div class="row"><span class="lbl">Output</span><span class="val">Strict JSON: io_type, brand, product_group, product_name, io_campaign_number, sales_rep</span></div>
+      <div class="row"><span class="lbl">Type</span><span class="val"><span class="tag tag-ai">AI</span></span></div>
+      <div class="row"><span class="lbl">Design</span><span class="val">Fail-fast: classify first, extract later. "Unknown" fallback prevents hallucination.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">04</span>
+      <div class="system">Zapier · JavaScript</div>
+      <h3>Brand → owner routing (Step 3)</h3>
+      <div class="row"><span class="lbl">Owner</span><span class="val"><span class="tag tag-grace">GRACE</span></span></div>
+      <div class="row"><span class="lbl">Logic</span><span class="val">Deterministic map (case-insensitive, alias-aware):<br/>Ad Age → Deana · MH → Alison · P&amp;I → Corina · Chicago/NY/Detroit/GR/Cleveland → Jennifer · GenomeWeb → Alison · Auto News → Veronica · Fallback → Grace</span></div>
+      <div class="row"><span class="lbl">Output</span><span class="val">route_key, route_owner, requires_review, reason</span></div>
+      <div class="row"><span class="lbl">Type</span><span class="val"><span class="tag tag-system">SYSTEM</span></span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">05</span>
+      <div class="system">Zapier · GPT-4o</div>
+      <h3>Detailed extraction (Step 4)</h3>
+      <div class="row"><span class="lbl">Type</span><span class="val"><span class="tag tag-ai">AI</span></span></div>
+      <div class="row"><span class="lbl">Output</span><span class="val">Advertiser, agency, publication, campaign name, flight dates, budget, creative contact, all line items (with AV flag)</span></div>
+      <div class="row"><span class="lbl">Guardrail</span><span class="val">Step 3 values are <em>locked</em> — AI cannot override campaign #, sales rep, or IO type.</span></div>
+      <div class="row"><span class="lbl">Rule</span><span class="val">If publication is "unknown" but brand is known → use brand name as publication. Always generate at least one line item (even "unknown").</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">06</span>
+      <div class="system">Zapier · JavaScript</div>
+      <h3>Normalize &amp; QA (Step 5)</h3>
+      <div class="row"><span class="lbl">Type</span><span class="val"><span class="tag tag-system">SYSTEM</span></span></div>
+      <div class="row"><span class="lbl">Does</span><span class="val">Strips markdown wrappers from GPT output · Re-enforces locked values · Derives product_group from keywords if Step 3 left it unknown · Flattens line items · Adds numeric helpers</span></div>
+      <div class="row"><span class="lbl">Output</span><span class="val">Smartsheet-ready record with LeadOwner + RoutingReason (visible in IO Extraction Notes col)</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">07</span>
+      <div class="system">Zapier Looping</div>
+      <h3>Loop line items (Step 6)</h3>
+      <div class="row"><span class="lbl">Why</span><span class="val">One Smartsheet row per line item — enables filtering by channel, cost tracking by product, capacity planning</span></div>
+      <div class="row"><span class="lbl">Limit</span><span class="val">500 iterations max (safety guard)</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">08</span>
+      <div class="system">Smartsheet</div>
+      <h3>Row insertion + attach (Steps 7–8)</h3>
+      <div class="row"><span class="lbl">Sheet</span><span class="val">Insertion Order Intake - Advertising Solutions</span></div>
+      <div class="row"><span class="lbl">Size</span><span class="val">28 columns × ~1,989 rows</span></div>
+      <div class="row"><span class="lbl">Status</span><span class="val">Row created with IO QA Status = "Pending QA Review"</span></div>
+      <div class="row"><span class="lbl">Attachment</span><span class="val">Original IO PDF attached to the row</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">09</span>
+      <div class="system">Smartsheet Automation · Group A</div>
+      <h3>QAer contact normalization</h3>
+      <div class="row"><span class="lbl">Count</span><span class="val">6 rules</span></div>
+      <div class="row"><span class="lbl">Does</span><span class="val">Converts text "Alison" / "Corina" / "Deana" / "Jennifer" / "Veronica" → Contact objects so downstream filters work. Hart Energy gets its own brand-based rule.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">10</span>
+      <div class="system">Smartsheet Automation · Group B</div>
+      <h3>Auto-mark non-custom as Unnecessary</h3>
+      <div class="row"><span class="lbl">Count</span><span class="val">5 rules (1 inactive)</span></div>
+      <div class="row"><span class="lbl">Does</span><span class="val">Standard / non-custom products bypass QA review entirely — rendered italic strikethrough.</span></div>
+      <div class="row"><span class="lbl">Risk</span><span class="val"><span class="tag tag-warn">SCALING</span> A separate rule exists for every brand. Adding a brand = adding a new rule.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">11</span>
+      <div class="system">Smartsheet Automation · Group C</div>
+      <h3>QAer notifications</h3>
+      <div class="row"><span class="lbl">Count</span><span class="val">7 rules</span></div>
+      <div class="row"><span class="lbl">Channels</span><span class="val">#io-qa-modern-healthcare · #io-qa-finance · #io-qa-professional-services · #io-qa-genomeweb · #io-qa-auto-manufacturing · #io-qa-general · Update Request to Deana for Ad Age</span></div>
+      <div class="row"><span class="lbl">Trigger</span><span class="val">Row added + IO PDF attachment lands</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">12</span>
+      <div class="system">Human QA</div>
+      <h3>Brand QAer review</h3>
+      <div class="row"><span class="lbl">Type</span><span class="val"><span class="tag tag-human">HUMAN</span></span></div>
+      <div class="row"><span class="lbl">QAers</span><span class="val">Deana Lykos (Ad Age) · Alison Caceres (MH + GenomeWeb) · Corina Lewis (P&amp;I) · Jennifer Keirn (City Brands + Hart) · Veronica Johnson (Auto News) · Grace (fallback)</span></div>
+      <div class="row"><span class="lbl">Sets</span><span class="val">IO QA Status → Approved for Kickoff · Rejected · QA Unnecessary · On Hold · Cancelled</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">13</span>
+      <div class="system">Smartsheet Automation · Group D</div>
+      <h3>Approval hinge</h3>
+      <div class="row"><span class="lbl">Count</span><span class="val">1 rule</span></div>
+      <div class="row"><span class="lbl">Does</span><span class="val">When IO QA Status = "IO Approved for Kickoff" → auto-check "QA Approval?" checkbox. This is the single hinge that fires all downstream automation.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">14</span>
+      <div class="system">Smartsheet Automation · Group E</div>
+      <h3>Copy to brand task tracker</h3>
+      <div class="row"><span class="lbl">Count</span><span class="val">12 rules (one per tracker)</span></div>
+      <div class="row"><span class="lbl">Trackers</span><span class="val">Ad Age · Automotive · Finance · GenomeWeb (Topic Takeover, Videos, Podcasts, Sponsored Content, Virtual Events) · Hart Energy · Healthcare · City Brands · P&amp;I</span></div>
+      <div class="row"><span class="lbl">Mechanism</span><span class="val">Copy Row + Change Cell ("Sent to Task Tracker" = Yes). Original stays as audit record.</span></div>
+      <div class="row"><span class="lbl">Status</span><span class="val"><span class="tag" style="background:#dff5e1;color:#1f7a36;">✓ STANDARDIZED</span> Healthcare now triggers on the same status-change pattern as the other trackers. Previous drift risk resolved.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">15</span>
+      <div class="system">Smartsheet Automation · Group F</div>
+      <h3>Downstream stakeholder pings</h3>
+      <div class="row"><span class="lbl">Count</span><span class="val">7 rules</span></div>
+      <div class="row"><span class="lbl">Sends to</span><span class="val">#io-qa-events · #smartsheet-multimedia-new-io · Alexa daily digest (9:00 AM) · Cara Barrese individual · David Baker individual · Sales rejection notification</span></div>
+      <div class="row"><span class="lbl">Risk</span><span class="val"><span class="tag tag-warn">ONE-OFF PATTERN</span> Per-rep notifications (Cara, David) are individual rules. Doesn't scale to a sales team of 50+.</span></div>
+    </div>
+
+    <div class="stage">
+      <span class="step-num">16</span>
+      <div class="system">Smartsheet (Brand Tracker)</div>
+      <h3>Production execution</h3>
+      <div class="row"><span class="lbl">Example</span><span class="val">Ad Age Task Tracker runs 29 automations across Design (intake → preview → approved → print proof → production → complete), Email (Alexis as manager, dates, update requests), Multimedia (Leeza + producer assignment), Webinar (6-step workflow)</span></div>
+      <div class="row"><span class="lbl">Key cols</span><span class="val">Designer (Digital/Print), Design Workflow Status, Webinar Status, Email Campaign, Producer, Project Status</span></div>
+      <div class="row"><span class="lbl">Channels</span><span class="val">#aa-custom-hub · #aa-custom-emails · #ccs-production-chicago · #smartsheet-multimedia-new-assignments</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============== GAPS PANEL ============== -->
+<div class="panel" id="panel-gaps">
+
+  <section class="block">
+    <h2>Gaps &amp; risks — by category</h2>
+    <p class="section-sub">Sean's framing: don't lump everything as "the IO problem." Separate workflow / data / taxonomy / AI / integration / adoption problems so each gets the right fix.</p>
+
+    <table class="risk-table">
+      <thead><tr><th>Category</th><th>What's broken / brittle</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cat"><span class="tag tag-warn">WORKFLOW</span></td>
+          <td>The Gmail filter, Google Drive folder, Zapier account, and OpenAI key all live on Grace's personal infrastructure. If she's out, the workaround is manually dropping PDFs into Drive.</td>
+          <td>The whole automation is Grace-dependent. This is the #1 risk to scale and to her moving into Product.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-warn">WORKFLOW</span></td>
+          <td>37 intake automations + 29 Ad Age tracker automations + per-brand tracker rules. Every single one is "Last modified by: Grace Garrett."</td>
+          <td>No documented owner besides Grace. Maintenance load grows linearly with brand expansion.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-warn">WORKFLOW</span></td>
+          <td>Multiple "Mark Non-Custom as Unnecessary" rules — one per brand — instead of one consolidated rule with a brand parameter.</td>
+          <td>Adding a brand = adding a new rule (instead of adding a row to a lookup).</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-warn">WORKFLOW</span></td>
+          <td>Per-rep notification automations (Cara Barrese, David Baker) are hardcoded individual rules.</td>
+          <td>Not scalable. Should be a single rule that reads a "notify this rep on approval?" column.</td>
+        </tr>
+        <tr style="background:#f4faf5;">
+          <td class="cat"><span class="tag" style="background:#dff5e1;color:#1f7a36;">✓ RESOLVED</span></td>
+          <td>Healthcare copy-row trigger has been standardized to match the other trackers (status-change pattern).</td>
+          <td>Drift risk closed. Pattern is now consistent across Ad Age, Auto, Finance, GenomeWeb, Hart, Healthcare, City Brands, P&amp;I.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-risk">DATA</span></td>
+          <td>Product Description picklist has 485+ options. Same product is listed multiple ways ("Quick Take", "Quick Take Video", "MPC Quick Take Custom Video", "Studio Services - Quick Take Video").</td>
+          <td>This is the taxonomy problem in plain sight. Reporting and routing both break on it.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-risk">DATA</span></td>
+          <td>Product Group is a free-text field. No constraint.</td>
+          <td>Can't aggregate revenue by product family without a separate normalization step.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-risk">DATA</span></td>
+          <td>Sales reps put fake / placeholder dates in Salesforce for un-finalized IOs (e.g., "Q3 2026" written as a real date).</td>
+          <td>Naviga inherits those dates → automation treats them as launch dates → false deadlines downstream.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-risk">DATA</span></td>
+          <td>"Webcast" needs a separate automation to normalize to "Webinar." Likely more synonym pairs we haven't caught yet.</td>
+          <td>Symptom of no canonical product dictionary.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-risk">TAXONOMY</span></td>
+          <td>No internal product family / category / unique ID system. Brand names map to QAers via a hardcoded JS object, not a managed source of truth.</td>
+          <td>This is the #2 work stream — and it's upstream of everything else. Fix this and a lot of downstream brittleness disappears.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-ai">AI</span></td>
+          <td>GPT-4o classification can wrap output in markdown, hallucinate publication names, or fail on messy IOs. Step 5 cleans markdown, but other failure modes are silent.</td>
+          <td>AI is being used to interpret data — but it's also being asked to substitute for a missing canonical product list. That's using AI as a band-aid for bad data.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-ai">AI</span></td>
+          <td>Brand alias handling lives in Step 3's JS map ("P&amp;I", "Pensions and Investments"). New aliases require code changes.</td>
+          <td>Should be a managed alias table, not embedded code.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-system">INTEGRATION</span></td>
+          <td>Chain is: Naviga → Outlook → Gmail filter → Drive → Zapier → ChatGPT → Smartsheet. ~7 hops, no direct Naviga API.</td>
+          <td>Manish is working on a Naviga update — if a real API exists, we can collapse 3–4 of these hops.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-system">INTEGRATION</span></td>
+          <td>Salesforce → Naviga handoff is still manual (Billing creates the IO).</td>
+          <td>The "real" trigger is Closed Won in SFDC. Today the system can't start there without a person in the middle.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-system">INTEGRATION</span></td>
+          <td>IO Campaign # is the only unique identifier that bridges Naviga, GAM, and Smartsheet (per Jan 27 conversation).</td>
+          <td>Huge opportunity — but fragile because it depends on the ID being correctly extracted and never overwritten.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-human">ADOPTION</span></td>
+          <td>Sales training rollout for IO automation is still in progress. Some reps still submit the manual Smartsheet activation form.</td>
+          <td>Two parallel processes = confusion, missed IOs, double-tracking.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-human">ADOPTION</span></td>
+          <td>GPG brands not yet integrated. Event sponsorship deliverables for Ad Age + MH not yet aligned into IO automation.</td>
+          <td>Coverage gaps in the automation = manual fallback work.</td>
+        </tr>
+        <tr>
+          <td class="cat"><span class="tag tag-human">ADOPTION</span></td>
+          <td>City Brands routing problem: a Chicago bank goes to Finance vertical; a Detroit tech firm goes to Tech/Media — but the IO doesn't say which.</td>
+          <td>Vertical lead QAer has to re-route. AI can guess from advertiser industry but isn't always right.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h3>Inactive / legacy automations to prune</h3>
+    <ul class="compact">
+      <li><em>1a. Auto News Mark Non Custom Products as QA Unnecessary</em> — currently Inactive</li>
+      <li><em>Update IO Complete once Sent to Task Tracker marked as Yes</em> — legacy completion flag, Inactive</li>
+      <li><em>3. Leeza – Notify MultiMedia Production of Approved IO</em> — Inactive</li>
+    </ul>
+    <div class="callout">
+      <strong>Quick win:</strong> documenting and pruning the inactive automations is a 1-hour task that reduces noise in the system and creates an audit trail. Good first hand-off for whoever inherits the maintenance.
+    </div>
+
+    <div class="callout" style="background:#eaf7ec;border-left-color:#2c7a3c;color:#1f4a26;">
+      <strong>Recently closed:</strong> Healthcare copy-row trigger is now standardized to the same status-change pattern as the other trackers. All 12 brand task-tracker copy rules now fire off the same hinge. ✓
+    </div>
+  </section>
+</div>
+
+<!-- ============== PM FRAMING PANEL ============== -->
+<div class="panel" id="panel-pm">
+
+  <section class="block">
+    <h2>Product framing for Sean</h2>
+    <p class="section-sub">Using the framing you and Sean have been building: don't just describe what's there, name the problem worth solving.</p>
+
+    <div class="pm-grid">
+      <div class="pm-label">What we know</div>
+      <div class="pm-val">The IO automation is real, working, and driving $3.2M in activated revenue across 184 projects in 60 days. It compresses activation from days to minutes for any IO that lands in Grace's Drive folder.</div>
+
+      <div class="pm-label">What we're assuming</div>
+      <div class="pm-val">That the current architecture (Gmail filter → Drive → Zapier → GPT → Smartsheet) is "good enough" because it works. We have not pressure-tested what happens when Grace is out, when a new brand is added, or when product names drift further.</div>
+
+      <div class="pm-label">The actual problem</div>
+      <div class="pm-val">Not "IOs are slow." The actual problem is <strong>the company has no canonical product taxonomy</strong>, and the IO automation is currently absorbing that gap using AI + 66+ Smartsheet rules + a personal Zapier account. The automation works; the foundation underneath it is the risk.</div>
+
+      <div class="pm-label">The requested solution</div>
+      <div class="pm-val">Keep extending the IO automation to more brands and more line-item logic (per current backlog).</div>
+
+      <div class="pm-label">The better product framing</div>
+      <div class="pm-val">Three separable problems, in order of leverage: (1) the <em>taxonomy / source of truth</em> problem — internal product IDs, families, naming, alias mapping; (2) the <em>ownership</em> problem — taking this off Grace's personal accounts; (3) the <em>integration</em> problem — Naviga API + Salesforce trigger. Solve (1) and a lot of (2) and (3) get easier.</div>
+
+      <div class="pm-label">User value</div>
+      <div class="pm-val">QAers stop fixing rows by hand. Sales gets immediate, reliable approval notifications. Vertical leads stop having to re-route City Brand IOs. Production teams stop hunting for IO PDFs in email.</div>
+
+      <div class="pm-label">Business value</div>
+      <div class="pm-val">Activation time stays at minutes (not hours) even when Grace isn't there. Reporting and renewal conversations get a real campaign-level identifier they can trust. Adding a new brand becomes a config change, not a Grace-built rule set.</div>
+
+      <div class="pm-label">Viability / constraints</div>
+      <div class="pm-val">Smartsheet is the right execution layer (per Sean / arch convo). Naviga = financial source of truth. Salesforce = CRM. The architecture is already correct — we just need to move the connective tissue off personal accounts and put a real product taxonomy underneath.</div>
+
+      <div class="pm-label">What not to do yet</div>
+      <div class="pm-val">Don't expand IO automation to more brands until the product naming / mapping logic has an owner besides Grace. Don't add more per-rep individual notifications. Don't replace any layer that's currently working — wrap it.</div>
+
+      <div class="pm-label">Recommended next step</div>
+      <div class="pm-val">Take this map to Sean and walk through it as: "Here's what we built, here's what depends on me, here's what I think is actually worth solving — not the workflow, the taxonomy underneath it." Then propose the smallest useful version: a canonical product table (internal name · brand aliases · product family · Naviga mapping · execution requirements) that <em>only</em> the IO automation depends on — and that someone other than me owns.</div>
+    </div>
+
+    <div class="callout">
+      <strong>The behavioral guardrail to hold:</strong> the value Grace creates here is <em>not</em> being the person who can rebuild the automation faster than anyone else. The value is being the person who can name why the automation keeps needing one-off rules — and what to fix upstream so it doesn't.
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>Sources used to build this map</h3>
+    <ul class="compact">
+      <li><strong>SharePoint / OneDrive docs:</strong> "IO Automation &amp; Brand Task Tracker Automations.docx" · "IO Automation Extraction &amp; Routing Workflow.docx" · "IO Smartsheet automation.docx" · "IO Intake Documentation.docx" · "Smartsheet Task Tracker Custom Team Documentation.docx" · "Post IO Process.docx" (PMO/Salesforce side)</li>
+      <li><strong>Smartsheet sheets:</strong> Insertion Order Intake - Advertising Solutions (sheet 5385060376072068) · 1. IO Intake/Purgatory (sheet 2327456020123524) · column structures pulled live</li>
+      <li><strong>Fathom meetings:</strong> Modern Healthcare Sales Team IO Process Update (4/9/26) · Impromptu Zoom — IO Workflow Review (1/29/26) · Auto News Smartsheet Session (1/28/26) · multiple Smartsheet rollout meetings (Jan/Feb 2026)</li>
+      <li><strong>Outlook:</strong> recent IO automation emails, Smartsheet snapshot requests, Notes for Ad Solution Training (Sara Laufer, 4/9/26)</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer class="foot">
+  Generated from live Smartsheet + SharePoint + Fathom + Outlook data · Built as a Product PM framing artifact, not a training doc · Update when new brands integrate or when ownership shifts off personal accounts
+</footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+    });
+  });
+
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: 'default', flowchart: { curve: 'basis', useMaxWidth: true } });
+  }
+</script>
+</body>
+</html>
