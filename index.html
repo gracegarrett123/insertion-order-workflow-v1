@@ -3,7 +3,7 @@
 {
   "name": "Io Automation Workflow",
   "schemaVersion": 1,
-  "description": "End-to-end map of the Insertion Order automation workflow at Crain Advertising Solutions: every system, every owner, every automation from Closed Won in Salesforce through brand task tracker handoff. Includes gap analysis (workflow / data / taxonomy / AI / integration / adoption) and a PM framing section for the conversation with Sean. Built from live Smartsheet sheet structure, SharePoint docs, Fathom meeting summaries, and Outlook emails.",
+  "description": "End-to-end map of the Insertion Order automation workflow at Crain Advertising Solutions: every system, every owner, every automation from Closed Won in Salesforce through brand task tracker handoff. Includes gap analysis (workflow / data / taxonomy / AI / integration / adoption) and analytical recommendations. Built from live Smartsheet sheet structure, SharePoint docs, Fathom meeting summaries, and Outlook emails.",
   "mcpTools": [
     "mcp__09e4c9dd-00d9-44a0-94d7-573300fdabc9__search",
     "mcp__09e4c9dd-00d9-44a0-94d7-573300fdabc9__get_columns",
@@ -29,6 +29,8 @@
 <meta charset="UTF-8">
 <title>IO Automation — End-to-End Workflow Map</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js" integrity="sha384-yQ4mmBBT+vhTAwjFH0toJXNYJ6O4usWnt6EPIdWwrRvx2V/n5lXuDZQwQFeSFydF" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridjs@5.0.2/dist/theme/mermaid.min.css" integrity="sha384-jZvDSsmGB9oGGT/4l9bHXGoAv1OxvG/cFmSo0dZaSqmBgvQTKDBFAMftlXTmMbNW" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/gridjs@5.0.2/dist/gridjs.umd.js" integrity="sha384-/XXDzxe4FsGiAe50i/u9pY/Vy/uX654MHB1xoc1BJNnH1WXHhqHga9g3q5tF4gj7" crossorigin="anonymous"></script>
 <style>
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
@@ -291,6 +293,102 @@ ul.compact li, ol.compact li {
   color: #5a4a14;
 }
 .callout strong { color: #3a3008; }
+.sheet-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #eef7ee 0%, #f4faf5 100%);
+  border: 1px solid #d1e7d3;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.sheet-hero .icon {
+  width: 40px; height: 40px;
+  background: #2c7a3c;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 15px;
+  flex-shrink: 0;
+}
+.sheet-hero .info { flex: 1; min-width: 220px; }
+.sheet-hero .name { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+.sheet-hero .meta { color: #4a6a4f; font-size: 12px; }
+.sheet-hero a.open-btn {
+  background: #2c7a3c;
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #245e2f;
+  transition: background 0.15s;
+}
+.sheet-hero a.open-btn:hover { background: #245e2f; }
+.status-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.status-pill {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid #e6e3da;
+  background: #fff;
+}
+.status-pill .status-name { font-weight: 700; font-size: 12.5px; margin-bottom: 2px; }
+.status-pill .status-desc { color: #6b6f7d; font-size: 11px; line-height: 1.4; }
+.status-pill.entry { border-left: 3px solid #6b9dd6; }
+.status-pill.approved { border-left: 3px solid #2c7a3c; }
+.status-pill.rejected { border-left: 3px solid #b03a3a; }
+.status-pill.terminal { border-left: 3px solid #8a7f5e; }
+.status-pill.other { border-left: 3px solid #a0a4b0; }
+.brand-grid {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.brand-chip {
+  background: #fff;
+  border: 1px solid #e6e3da;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2a2f3e;
+}
+.brand-chip.custom-heavy { background: #fff8e6; border-color: #f0dba1; }
+#col-table { margin-top: 8px; }
+#col-table .gridjs-wrapper {
+  box-shadow: none;
+  border: 1px solid #e6e3da;
+  border-radius: 6px;
+}
+#col-table td, #col-table th {
+  font-size: 12.5px;
+}
+.type-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.type-picklist { background: #eef3fb; color: #2a5db0; }
+.type-contact { background: #f3edfb; color: #6b3fbd; }
+.type-date { background: #fff4d6; color: #8a6a14; }
+.type-text { background: #f0f0f0; color: #555c6e; }
+.type-checkbox { background: #eef7ee; color: #2c7a3c; }
+.type-formula { background: #fdf2e2; color: #a36b1c; }
 footer.foot {
   margin-top: 32px;
   padding-top: 16px;
@@ -309,7 +407,7 @@ footer.foot {
 <div class="wrap">
 
 <header class="hero">
-  <div class="eyebrow">Product Workflow Map · Advertising Solutions</div>
+  <div class="eyebrow">Workflow Map · Advertising Solutions</div>
   <h1>Insertion Order Automation — End-to-End</h1>
   <p class="subtitle">From signed IO in Naviga to a production-ready row in a brand task tracker. Maps every system, every owner, every automation — plus where the workflow is brittle and what's worth solving next.</p>
   <div class="metrics">
@@ -325,7 +423,8 @@ footer.foot {
   <button class="tab active" data-tab="flow">End-to-End Flow</button>
   <button class="tab" data-tab="stages">Stage-by-Stage Detail</button>
   <button class="tab" data-tab="gaps">Gaps &amp; Risks</button>
-  <button class="tab" data-tab="pm">PM Framing</button>
+  <button class="tab" data-tab="sheet">Smartsheet Data</button>
+  <button class="tab" data-tab="pm">Analysis &amp; Recommendations</button>
 </div>
 
 <!-- ============== FLOW PANEL ============== -->
@@ -577,7 +676,7 @@ flowchart TD
 
   <section class="block">
     <h2>Gaps &amp; risks — by category</h2>
-    <p class="section-sub">Sean's framing: don't lump everything as "the IO problem." Separate workflow / data / taxonomy / AI / integration / adoption problems so each gets the right fix.</p>
+    <p class="section-sub">Separate workflow / data / taxonomy / AI / integration / adoption problems so each gets the right fix, rather than treating everything as a single "IO problem."</p>
 
     <table class="risk-table">
       <thead><tr><th>Category</th><th>What's broken / brittle</th><th>Why it matters</th></tr></thead>
@@ -693,47 +792,147 @@ flowchart TD
   </section>
 </div>
 
+<!-- ============== SMARTSHEET DATA PANEL ============== -->
+<div class="panel" id="panel-sheet">
+
+  <div class="sheet-hero">
+    <div class="icon">SS</div>
+    <div class="info">
+      <div class="name">Insertion Order Intake — Advertising Solutions</div>
+      <div class="meta">28 columns · ~1,989 rows · Central intake sheet feeding all downstream Task Trackers</div>
+    </div>
+    <a class="open-btn" href="https://app.smartsheet.com/sheets/X69gFr725rmqjpRWCc7wX6M6M3g6GVwWP2m5m7j1?view=grid" target="_blank" rel="noopener">Open live sheet →</a>
+  </div>
+
+  <section class="block">
+    <h2>What this sheet is</h2>
+    <p class="section-sub">The single source of truth for every IO submitted across Crain's advertising brands. Every IO — regardless of brand — lands here first via the Zapier pipeline, gets QA'd, then gets copied to a brand-specific Task Tracker for execution.</p>
+
+    <h3>Primary key formula</h3>
+    <p style="font-size:13px; margin:6px 0 12px;">The <strong>Task Name</strong> column auto-generates from four other fields, making every row uniquely traceable:</p>
+    <div style="background:#f6f3ea; border:1px solid #e6e3da; border-radius:6px; padding:10px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#3a3008; overflow-x:auto;">
+      = [IO QAer] + ", " + [Crain Brand] + ", " + [Line Item] + ", " + [Product Description]
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>IO QA Status — the workflow state machine</h2>
+    <p class="section-sub">Every row lands as "Pending QA Review" and ends in one of four terminal states. This column is the hinge that fires all downstream automation.</p>
+    <div class="status-flow">
+      <div class="status-pill entry">
+        <div class="status-name">Pending QA Review</div>
+        <div class="status-desc">Default state on row creation. Awaiting brand QAer.</div>
+      </div>
+      <div class="status-pill approved">
+        <div class="status-name">IO Approved for Kickoff</div>
+        <div class="status-desc">Triggers checkbox flip → copy row to brand Task Tracker → downstream Slack notifications fire.</div>
+      </div>
+      <div class="status-pill rejected">
+        <div class="status-name">IO Rejected</div>
+        <div class="status-desc">Notifies Sales Owner to resubmit with corrections.</div>
+      </div>
+      <div class="status-pill terminal">
+        <div class="status-name">IO QA Unnecessary</div>
+        <div class="status-desc">Auto-set for non-custom / standard products. Rendered italic strikethrough. No QAer action needed.</div>
+      </div>
+      <div class="status-pill terminal">
+        <div class="status-name">IO QA Complete</div>
+        <div class="status-desc">Final state after downstream handoff.</div>
+      </div>
+      <div class="status-pill other">
+        <div class="status-name">IO QA – Opt Out</div>
+        <div class="status-desc">Product/brand explicitly outside the QA process.</div>
+      </div>
+      <div class="status-pill other">
+        <div class="status-name">Manual</div>
+        <div class="status-desc">Row created manually (bypassed Zapier pipeline).</div>
+      </div>
+      <div class="status-pill other">
+        <div class="status-name">Duplicate</div>
+        <div class="status-desc">Marked for cleanup — usually re-sent IOs.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Brand coverage</h2>
+    <p class="section-sub">Twelve brand options in the Crain Brand picklist. Each maps to a specific QAer and a downstream Task Tracker.</p>
+    <div class="brand-grid">
+      <span class="brand-chip custom-heavy">Ad Age</span>
+      <span class="brand-chip custom-heavy">Modern Healthcare</span>
+      <span class="brand-chip custom-heavy">P&amp;I</span>
+      <span class="brand-chip">Hart Energy</span>
+      <span class="brand-chip">Genome Web</span>
+      <span class="brand-chip">Automotive News</span>
+      <span class="brand-chip">Automotive News Canada</span>
+      <span class="brand-chip">Chicago</span>
+      <span class="brand-chip">Detroit</span>
+      <span class="brand-chip">New York</span>
+      <span class="brand-chip">Grand Rapids</span>
+      <span class="brand-chip">Cleveland</span>
+    </div>
+    <p style="font-size:12px; color:#6b6f7d; margin-top:10px;"><span class="brand-chip custom-heavy" style="margin-right:4px;">shaded</span> = highest custom-content volume; drives the majority of QA decisions.</p>
+  </section>
+
+  <section class="block">
+    <h2>Column reference</h2>
+    <p class="section-sub">All 28 columns in the sheet, their data types, and notes on how each one is populated. Sortable and searchable.</p>
+    <div id="col-table"></div>
+  </section>
+
+  <section class="block">
+    <h3>Data quality notes</h3>
+    <ul class="compact">
+      <li><strong>Product Description picklist has 485+ options</strong> — same product often appears under multiple names ("Quick Take", "Quick Take Video", "MPC Quick Take Custom Video"). Primary source of taxonomy drift.</li>
+      <li><strong>Product Group is free-text</strong> — no picklist constraint. Populated by Zap Step 5 based on keyword derivation when GPT can't classify.</li>
+      <li><strong>Client Name, Total Items on IO, Line Item, Project Revenue</strong> are TEXT_NUMBER (not typed numeric) — allows for extraction fallbacks like "unknown" but prevents native rollup math.</li>
+      <li><strong>Additional Stakeholders</strong> defaults to Andrea Straw and Leeza Rivkin as pre-configured contacts.</li>
+    </ul>
+  </section>
+
+</div>
+
 <!-- ============== PM FRAMING PANEL ============== -->
 <div class="panel" id="panel-pm">
 
   <section class="block">
-    <h2>Product framing for Sean</h2>
-    <p class="section-sub">Using the framing you and Sean have been building: don't just describe what's there, name the problem worth solving.</p>
+    <h2>Analysis &amp; recommendations</h2>
+    <p class="section-sub">What the workflow actually does, what depends on what, and where the highest-leverage improvements live.</p>
 
     <div class="pm-grid">
       <div class="pm-label">What we know</div>
-      <div class="pm-val">The IO automation is real, working, and driving $3.2M in activated revenue across 184 projects in 60 days. It compresses activation from days to minutes for any IO that lands in Grace's Drive folder.</div>
+      <div class="pm-val">The IO automation is real, working, and driving $3.2M in activated revenue across 184 projects in 60 days. It compresses activation from days to minutes for any IO that lands in the intake Drive folder.</div>
 
       <div class="pm-label">What we're assuming</div>
-      <div class="pm-val">That the current architecture (Gmail filter → Drive → Zapier → GPT → Smartsheet) is "good enough" because it works. We have not pressure-tested what happens when Grace is out, when a new brand is added, or when product names drift further.</div>
+      <div class="pm-val">That the current architecture (Gmail filter → Drive → Zapier → GPT → Smartsheet) is "good enough" because it works. It hasn't been pressure-tested for what happens when the admin is out, when a new brand is added, or when product names drift further.</div>
 
       <div class="pm-label">The actual problem</div>
-      <div class="pm-val">Not "IOs are slow." The actual problem is <strong>the company has no canonical product taxonomy</strong>, and the IO automation is currently absorbing that gap using AI + 66+ Smartsheet rules + a personal Zapier account. The automation works; the foundation underneath it is the risk.</div>
+      <div class="pm-val">Not "IOs are slow." The underlying problem is <strong>no canonical product taxonomy exists</strong>, and the IO automation is currently absorbing that gap using AI + 66+ Smartsheet rules + a single personal Zapier account. The automation works; the foundation underneath it is the risk.</div>
 
-      <div class="pm-label">The requested solution</div>
-      <div class="pm-val">Keep extending the IO automation to more brands and more line-item logic (per current backlog).</div>
+      <div class="pm-label">Current backlog ask</div>
+      <div class="pm-val">Keep extending the IO automation to more brands and more line-item logic.</div>
 
-      <div class="pm-label">The better product framing</div>
-      <div class="pm-val">Three separable problems, in order of leverage: (1) the <em>taxonomy / source of truth</em> problem — internal product IDs, families, naming, alias mapping; (2) the <em>ownership</em> problem — taking this off Grace's personal accounts; (3) the <em>integration</em> problem — Naviga API + Salesforce trigger. Solve (1) and a lot of (2) and (3) get easier.</div>
+      <div class="pm-label">Better framing</div>
+      <div class="pm-val">Three separable problems, in order of leverage: (1) the <em>taxonomy / source of truth</em> problem — internal product IDs, families, naming, alias mapping; (2) the <em>ownership</em> problem — moving the automation off personal accounts; (3) the <em>integration</em> problem — Naviga API + Salesforce trigger. Solving (1) makes (2) and (3) meaningfully easier.</div>
 
       <div class="pm-label">User value</div>
       <div class="pm-val">QAers stop fixing rows by hand. Sales gets immediate, reliable approval notifications. Vertical leads stop having to re-route City Brand IOs. Production teams stop hunting for IO PDFs in email.</div>
 
       <div class="pm-label">Business value</div>
-      <div class="pm-val">Activation time stays at minutes (not hours) even when Grace isn't there. Reporting and renewal conversations get a real campaign-level identifier they can trust. Adding a new brand becomes a config change, not a Grace-built rule set.</div>
+      <div class="pm-val">Activation time stays at minutes (not hours) regardless of who is or isn't in the office. Reporting and renewal conversations get a campaign-level identifier they can trust. Adding a new brand becomes a config change, not a custom-built rule set.</div>
 
       <div class="pm-label">Viability / constraints</div>
-      <div class="pm-val">Smartsheet is the right execution layer (per Sean / arch convo). Naviga = financial source of truth. Salesforce = CRM. The architecture is already correct — we just need to move the connective tissue off personal accounts and put a real product taxonomy underneath.</div>
+      <div class="pm-val">Smartsheet is the right execution layer. Naviga = financial source of truth. Salesforce = CRM. The architecture is already correct — the work is to move the connective tissue off personal accounts and put a real product taxonomy underneath.</div>
 
       <div class="pm-label">What not to do yet</div>
-      <div class="pm-val">Don't expand IO automation to more brands until the product naming / mapping logic has an owner besides Grace. Don't add more per-rep individual notifications. Don't replace any layer that's currently working — wrap it.</div>
+      <div class="pm-val">Don't expand IO automation to more brands until the product naming / mapping logic has a documented owner. Don't add more per-rep individual notifications. Don't replace any layer that's currently working — wrap it.</div>
 
       <div class="pm-label">Recommended next step</div>
-      <div class="pm-val">Take this map to Sean and walk through it as: "Here's what we built, here's what depends on me, here's what I think is actually worth solving — not the workflow, the taxonomy underneath it." Then propose the smallest useful version: a canonical product table (internal name · brand aliases · product family · Naviga mapping · execution requirements) that <em>only</em> the IO automation depends on — and that someone other than me owns.</div>
+      <div class="pm-val">Propose the smallest useful version of a canonical product table (internal name · brand aliases · product family · Naviga mapping · execution requirements) that <em>only</em> the IO automation depends on to start — with a clear owner and a documented location. From there, the rest of the ecosystem can adopt it incrementally.</div>
     </div>
 
     <div class="callout">
-      <strong>The behavioral guardrail to hold:</strong> the value Grace creates here is <em>not</em> being the person who can rebuild the automation faster than anyone else. The value is being the person who can name why the automation keeps needing one-off rules — and what to fix upstream so it doesn't.
+      <strong>Guardrail:</strong> the leverage here isn't in rebuilding the automation faster than anyone else. It's in naming why the automation keeps needing one-off rules — and fixing that upstream so it stops.
     </div>
   </section>
 
@@ -743,14 +942,14 @@ flowchart TD
       <li><strong>SharePoint / OneDrive docs:</strong> "IO Automation &amp; Brand Task Tracker Automations.docx" · "IO Automation Extraction &amp; Routing Workflow.docx" · "IO Smartsheet automation.docx" · "IO Intake Documentation.docx" · "Smartsheet Task Tracker Custom Team Documentation.docx" · "Post IO Process.docx" (PMO/Salesforce side)</li>
       <li><strong>Smartsheet sheets:</strong> Insertion Order Intake - Advertising Solutions (sheet 5385060376072068) · 1. IO Intake/Purgatory (sheet 2327456020123524) · column structures pulled live</li>
       <li><strong>Fathom meetings:</strong> Modern Healthcare Sales Team IO Process Update (4/9/26) · Impromptu Zoom — IO Workflow Review (1/29/26) · Auto News Smartsheet Session (1/28/26) · multiple Smartsheet rollout meetings (Jan/Feb 2026)</li>
-      <li><strong>Outlook:</strong> recent IO automation emails, Smartsheet snapshot requests, Notes for Ad Solution Training (Sara Laufer, 4/9/26)</li>
+      <li><strong>Outlook:</strong> recent IO automation emails, Smartsheet snapshot requests, Ad Solutions training notes (4/9/26)</li>
     </ul>
   </section>
 
 </div>
 
 <footer class="foot">
-  Generated from live Smartsheet + SharePoint + Fathom + Outlook data · Built as a Product PM framing artifact, not a training doc · Update when new brands integrate or when ownership shifts off personal accounts
+  Generated from live Smartsheet + SharePoint + Fathom + Outlook data · Update when new brands integrate or when ownership shifts off personal accounts
 </footer>
 
 </div>
@@ -768,6 +967,83 @@ flowchart TD
   if (window.mermaid) {
     mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: 'default', flowchart: { curve: 'basis', useMaxWidth: true } });
   }
+
+  // Column reference table
+  const columns = [
+    ["Task Name", "Formula", "Auto-generated: IO QAer + Brand + Line Item + Product Description. Primary key."],
+    ["Product Description", "Picklist", "485+ options. Main source of taxonomy drift."],
+    ["Crain Brand", "Picklist", "12 options. Drives QAer routing."],
+    ["IO QAer", "Contact", "Auto-assigned per brand by Zap Step 3 + Smartsheet Group A automations."],
+    ["IO QA Status", "Picklist", "8 states. The workflow state machine. Approved fires downstream copy-to-tracker."],
+    ["IO Intake Date & Time", "Datetime", "System: CREATED_DATE. Set automatically on row creation."],
+    ["IO Campaign #", "Text", "Naviga campaign number. The identifier that bridges Smartsheet ↔ Naviga ↔ GAM."],
+    ["Total Items on IO", "Text", "Count of line items on the original IO. Populated by Zap."],
+    ["Client Name", "Text", "Advertiser name. Extracted by GPT."],
+    ["Project Manager", "Contact", "Assigned after QA approval, typically in the downstream Task Tracker."],
+    ["Content Lead", "Contact", "For custom content workflows."],
+    ["Internal Notes", "Text", "Freeform. QAer commentary."],
+    ["Additional Stakeholders", "Multi-contact", "Defaults to Andrea Straw + Leeza Rivkin."],
+    ["Product Group", "Text", "Free-text (no picklist). Populated by Zap Step 5 via keyword derivation."],
+    ["Line Item", "Text", "Item X of Y label. Enables per-line-item tracking within a multi-item IO."],
+    ["Digital Launch Date", "Date", "Extracted from IO. Feeds design workflow automations."],
+    ["Promo Start Date", "Date", "Marketing promo window start."],
+    ["Promo End Date", "Date", "Marketing promo window end."],
+    ["Print Launch Date", "Date", "For print products. Feeds print production automations."],
+    ["Sent to Task Tracker", "Picklist", "Yes/No. Set automatically after copy-row automation fires."],
+    ["Project Revenue", "Text", "Line-item revenue. Extracted by GPT."],
+    ["Creative Client Contact Email", "Text", "For creative team outreach."],
+    ["Creative Client Contact Name", "Text", "For creative team outreach."],
+    ["Sales Owner", "Contact", "Sales rep who closed the deal. Receives rejection notifications."],
+    ["QA Approval?", "Checkbox", "The hinge. Auto-checked when IO QA Status = Approved for Kickoff. Fires copy-row automations."],
+    ["Modified By", "Contact", "System: MODIFIED_BY. Locked."],
+    ["Modified", "Datetime", "System: MODIFIED_DATE. Locked."],
+    ["Created By", "Contact", "System: CREATED_BY. Locked."]
+  ];
+
+  function typeTag(t) {
+    const cls = {
+      "Formula": "type-formula",
+      "Picklist": "type-picklist",
+      "Contact": "type-contact",
+      "Multi-contact": "type-contact",
+      "Date": "type-date",
+      "Datetime": "type-date",
+      "Text": "type-text",
+      "Checkbox": "type-checkbox"
+    }[t] || "type-text";
+    return '<span class="type-tag ' + cls + '">' + t + '</span>';
+  }
+
+  let gridRendered = false;
+  function renderGrid() {
+    if (gridRendered || !window.gridjs) return;
+    const container = document.getElementById('col-table');
+    if (!container) return;
+    new gridjs.Grid({
+      columns: [
+        { name: 'Column', width: '32%' },
+        { name: 'Type', width: '14%', formatter: (cell) => gridjs.html(typeTag(cell)) },
+        { name: 'Notes', width: '54%' }
+      ],
+      data: columns,
+      sort: true,
+      search: true,
+      pagination: { limit: 30 },
+      style: {
+        table: { fontSize: '12.5px' },
+        th: { background: '#f6f3ea', color: '#2a2f3e', fontWeight: '600' },
+        td: { padding: '8px 10px' }
+      }
+    }).render(container);
+    gridRendered = true;
+  }
+
+  // Render grid when Smartsheet Data tab is opened (Grid.js needs a visible container to size correctly)
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      if (t.dataset.tab === 'sheet') setTimeout(renderGrid, 50);
+    });
+  });
 </script>
 </body>
 </html>
